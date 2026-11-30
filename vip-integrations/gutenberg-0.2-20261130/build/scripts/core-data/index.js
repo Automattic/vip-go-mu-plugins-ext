@@ -12360,10 +12360,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 	*/
 	const CRDT_STATE_MAP_SAVED_BY_KEY = "savedBy";
 	/**
-	* Y.Map key representing the version of the CRDT document schema.
-	*/
-	const CRDT_STATE_MAP_VERSION_KEY = "version";
-	/**
 	* Origin string for CRDT document changes originating from the local editor.
 	*/
 	const LOCAL_EDITOR_ORIGIN = "gutenberg";
@@ -13592,14 +13588,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 		return new Doc({ meta: metaMap });
 	}
 	/**
-	* Initializes a Y.Doc instance with the necessary CRDT state for our use case.
-	*
-	* @param {Y.Doc} ydoc Y.Doc instance to initialize.
-	*/
-	function initializeYjsDoc(ydoc) {
-		ydoc.getMap(CRDT_STATE_MAP_KEY).set(CRDT_STATE_MAP_VERSION_KEY, 1);
-	}
-	/**
 	* Record that the entity was saved by a user-facing entity save in the CRDT
 	* document metadata. Background CRDT snapshots should not update this marker.
 	*
@@ -13823,7 +13811,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 				return;
 			}
 			entityState.canDeferUpdates = providerResults.every((result) => true === result.supportsDeferredUpdates);
-			initializeYjsDoc(ydoc);
 			internal.applyPersistedCrdtDoc(objectType, objectId, record);
 			recordMap.observeDeep(onRecordUpdate);
 			stateMap.observe(onStateMapUpdate);
@@ -13909,7 +13896,6 @@ _wordpress_deprecated = __toESM(_wordpress_deprecated, 1);
 			}
 			stateMap.observe(onStateMapUpdate);
 			hasObserversAttached = true;
-			initializeYjsDoc(ydoc);
 		}
 		/**
 		* Whether an entity was loaded for syncing and has not been unloaded.
