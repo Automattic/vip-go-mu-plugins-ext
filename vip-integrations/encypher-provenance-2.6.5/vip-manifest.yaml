@@ -1,0 +1,42 @@
+manifest_version: 1
+manifest_kind: vip-integration-handoff
+integration:
+  slug: encypher-provenance
+  display_name: Encypher Provenance
+  summary: Sign published articles and supported media and let readers check the signed version.
+  partner:
+    name: Encypher Corporation
+    support_contact: https://encypher.com/trust/support
+documentation:
+  public_url: https://encypher.com/trust/support
+  support_url: https://encypher.com/trust/support
+runtime:
+  wordpress_plugin:
+    folder: encypher-provenance
+    entry_file: encypher-provenance.php
+    php_namespace: EncypherProvenance
+    scope: site
+runtime_config:
+  constant_name: VIP_ENCYPHER_PROVENANCE_CONFIG
+  fields:
+    - key: api_key
+      label: API key
+      type: secret
+      required: true
+      help: Organization-bound Encypher credential supplied by the deployment administrator. Never log or publish it.
+    - key: organization_id
+      label: Organization ID
+      type: string
+      required: true
+      help: Organization authorized by the API key.
+    - key: api_base_url
+      label: API base URL
+      type: url
+      required: false
+      default: https://api.encypher.com
+      help: Approved HTTPS Encypher API endpoint. Other hosts are rejected.
+release:
+  plugin_version: 2.6.5
+  version_strategy: semantic_versioning
+  migration_required: true
+  changelog: "Includes the B1-B4/D1-D6 base and re-review corrections, plus nonce-bound Posts-list registry retry and a separate public-media proposal. Allow public media checks is an administrator-facing choice, off by default on existing, new and managed/VIP sites, independent of signing, upload scans and badge visibility. Only when enabled may anonymous readers initiate published-media transfers: fresh SHA-256 evidence and the complete signed C2PA manifest store, which may contain thumbnail/preview pixels, to https://api.encypher.com/api/v1/public/verify/local; or the same published file up to 4 MiB to https://api.encypher.com/api/v1/public/verify/media for unsupported/inconclusive evidence, unresolved recipes, HTTP 404/405/413, or compact evidence no smaller than the file. Signed assertions are not stripped. Invalid/modified results stand; network errors, 429/5xx and malformed verifier responses do not trigger larger uploads. Turning the choice off blocks cached answers, queue admission, queued work and later reader fetch/verification requests, not requests already dispatched. Deterministic failures are cached one hour without Retry; transient failures use five minutes and retain reader-policy retry eligibility. Draft, private, passworded and unrelated media remain blocked. Text checks and signing are unchanged. VIP rollout approval remains external."
