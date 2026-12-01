@@ -141,6 +141,9 @@
     "lowestVersion": "0.0",
     "releaseZipFileName": "vip-workflows",
     "releaseZipRootFolder": "vip-workflows",
+    "releaseChannels": {
+      "beta": true
+    },
     "skip": [],
     "ignore": [],
     "current": {
