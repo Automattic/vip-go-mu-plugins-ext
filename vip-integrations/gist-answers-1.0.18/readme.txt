@@ -4,7 +4,7 @@ Tags:               ai, answers, widgets, content ingestion, multisite
 Requires at least:  6.8
 Tested up to:       7.0
 Requires PHP:       8.0
-Stable tag:         1.0.17
+Stable tag:         1.0.18
 License:            GPLv2 or later
 License URI:        https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -338,10 +338,10 @@ Gist.ai's terms of service and privacy policy are available at https://gist.ai/.
 
 == Changelog ==
 
-= 1.0.17 =
-Support question bar widget integration, remove articles when they're deleted in WordPress
+= 1.0.18 =
+Fix issues with queueing article deletes, make API key instructions clearer
 
 == Upgrade Notice ==
 
-= 1.0.17 =
-Support question bar widget integration, remove articles when they're deleted in WordPress
+= 1.0.18 =
+Fix issues with queueing article deletes, make API key instructions clearer
