@@ -1,0 +1,1 @@
+(()=>{var t={57458(){},35044(){},79366(t,s,e){"object"==typeof window&&window.Jetpack_Block_Assets_Base_Url&&(e.p=window.Jetpack_Block_Assets_Base_Url)}};const s={};function e(o){const r=s[o];if(void 0!==r)return r.exports;const c=s[o]={exports:{}};return t[o](c,c.exports,e),c.exports}(()=>{"use strict";e(79366)})(),(()=>{"use strict";e(57458),e(35044)})()})();
