@@ -1,0 +1,13 @@
+{
+	"bundles": [
+		"build/routes/library/content.js",
+		"build/routes/overview/content.js",
+		"build/routes/playlist/content.js",
+		"build/routes/playlists/content.js",
+		"build/routes/settings/content.js",
+		"build/routes/video-editor/content.js",
+		"build/routes/video/content.js",
+		"build/widgets/top-videos/render.js",
+		"build/widgets/video-player/render.js"
+	]
+}
