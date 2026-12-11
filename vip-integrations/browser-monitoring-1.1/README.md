@@ -18,7 +18,8 @@ On VIP, the plugin ships as the Browser Monitoring integration
 
 ## Development
 
-Install the dependencies, then start WordPress with wp-env (needs Docker):
+Install the dependencies (needs Composer and Node.js), then start WordPress with
+wp-env (needs Docker):
 
 ```bash
 composer install
@@ -29,11 +30,12 @@ npm run env:start
 
 The tests site, at http://localhost:8889, runs like a production site on VIP.
 
-Run all the tests with `composer test`:
+Run all the tests from the host with `composer test`:
 
-- `composer test:unit` runs the PHPUnit tests. They need the WordPress test
-  library and a database, which the wp-env tests site has:
-  `npx wp-env run tests-wordpress --env-cwd=wp-content/plugins/a8c-rum-plugin composer test:unit`
+- `composer test:unit` runs the PHPUnit tests on a single site, then on
+  multisite. `bin/phpunit` runs them in the wp-env tests container, which has
+  the WordPress test library and a database. Set `WP_MULTISITE=1` to run it on
+  multisite yourself.
 - `composer test:e2e` runs the Playwright tests against the tests site. Set
   `E2E_URL` to test another site.
 

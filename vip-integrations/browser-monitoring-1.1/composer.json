@@ -22,12 +22,16 @@
 			"@test:unit",
 			"@test:e2e"
 		],
-		"test:unit": "phpunit",
+		"test:unit": [
+			"bin/phpunit",
+			"@putenv WP_MULTISITE=1",
+			"bin/phpunit"
+		],
 		"test:e2e": "npm test"
 	},
 	"scripts-descriptions": {
-		"test": "Run the PHPUnit and Playwright e2e tests",
-		"test:unit": "Run the PHPUnit tests (needs the WordPress test library and a database)",
-		"test:e2e": "Run the Playwright e2e tests (needs `npm run env:start`)"
+		"test": "Run the PHPUnit and Playwright e2e tests (needs `npm run env:start`)",
+		"test:unit": "Run the PHPUnit tests in the wp-env tests container, on a single site and then on multisite",
+		"test:e2e": "Run the Playwright e2e tests against the wp-env tests site"
 	}
 }
