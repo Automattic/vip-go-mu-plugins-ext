@@ -1,0 +1,50 @@
+.vip-governance-settings {
+	max-width: 960px;
+	margin-top: 24px;
+	background: #fff;
+	border: 1px solid #ddd;
+}
+
+.vip-governance-settings > p {
+	padding: 0 16px;
+}
+
+.vip-governance-settings .components-notice {
+	margin: 0 0 16px;
+}
+
+.vip-governance-settings .components-notice pre {
+	margin: 0;
+	padding: 0;
+	background: transparent;
+	white-space: pre-wrap;
+	overflow-wrap: anywhere;
+}
+
+.vip-governance-settings
+	.components-panel__body:not( .is-opened )
+	.vip-governance-settings-actions {
+	padding: 8px 16px 16px;
+}
+
+.vip-governance-rule-filters {
+	display: flex;
+	align-items: flex-end;
+	flex-wrap: wrap;
+	gap: 16px;
+}
+
+.vip-governance-settings pre {
+	background: #f0f0f1;
+	padding: 16px;
+	overflow-x: auto;
+}
+
+.vip-governance-settings summary {
+	cursor: pointer;
+	padding: 8px 0;
+}
+
+.vip-governance-settings .components-checkbox-control {
+	margin-bottom: 16px;
+}
