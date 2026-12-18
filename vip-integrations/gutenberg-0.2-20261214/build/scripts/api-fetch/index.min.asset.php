@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('wp-i18n', 'wp-private-apis', 'wp-url'), 'version' => 'c6b2af635bca4f5c8a78');
