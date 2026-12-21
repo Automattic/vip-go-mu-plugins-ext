@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('react', 'react-jsx-runtime', 'wp-private-apis'), 'version' => '98740465ca969d4501ec');
