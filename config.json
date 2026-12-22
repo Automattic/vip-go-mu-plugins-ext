@@ -137,6 +137,17 @@
       "0.6": "0.6.0"
     }
   },
+  "real-time-collaboration": {
+    "repo": "https://github.com/WordPress/real-time-collaboration",
+    "folderPrefix": "vip-integrations/real-time-collaboration-",
+    "versionPrefix": "v",
+    "lowestVersion": "0.2",
+    "releaseZipFileName": "real-time-collaboration",
+    "releaseZipRootFolder": "real-time-collaboration",
+    "skip": [],
+    "ignore": [],
+    "current": {}
+  },
   "vip-workflows": {
     "repo": "https://github.com/Automattic/vip-workflows",
     "folderPrefix": "vip-integrations/vip-workflows-",
