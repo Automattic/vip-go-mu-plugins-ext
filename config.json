@@ -146,7 +146,9 @@
     "releaseZipRootFolder": "real-time-collaboration",
     "skip": [],
     "ignore": [],
-    "current": {}
+    "current": {
+      "0.2": "0.2.1"
+    }
   },
   "vip-workflows": {
     "repo": "https://github.com/Automattic/vip-workflows",
