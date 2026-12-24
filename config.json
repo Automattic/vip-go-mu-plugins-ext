@@ -268,5 +268,15 @@
     "current": {
       "2.0": "2.0.1"
     }
+  },
+  "vip-sso": {
+    "repo": "https://github.com/Automattic/vip-sso",
+    "folderPrefix": "vip-integrations/vip-sso-",
+    "lowestVersion": "0.15",
+    "releaseZipFileName": "vip-sso-{version}",
+    "releaseZipRootFolder": "vip-sso",
+    "skip": [],
+    "ignore": [],
+    "current": {}
   }
 }
