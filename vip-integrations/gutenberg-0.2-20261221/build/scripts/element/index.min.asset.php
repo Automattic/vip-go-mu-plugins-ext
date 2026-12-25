@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('react', 'react-dom', 'wp-escape-html'), 'version' => '93e15ce9fe0aef3879e6');

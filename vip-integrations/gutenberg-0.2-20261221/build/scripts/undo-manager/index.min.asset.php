@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('wp-is-shallow-equal'), 'version' => '6c3f1c2549f83f013b45');

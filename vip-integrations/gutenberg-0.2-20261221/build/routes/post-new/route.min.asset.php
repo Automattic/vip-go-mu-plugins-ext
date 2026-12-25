@@ -1,0 +1,1 @@
+<?php return array('dependencies' => array('wp-core-data', 'wp-data', 'wp-i18n', 'wp-notices'), 'module_dependencies' => array(array('id' => '@wordpress/route', 'import' => 'static')), 'version' => '37953273f8ef2e685e83');
