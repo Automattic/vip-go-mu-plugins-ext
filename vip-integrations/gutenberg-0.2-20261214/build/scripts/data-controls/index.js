@@ -1,0 +1,188 @@
+(function(exports) {
+
+"use strict";
+// \0rolldown/runtime.js
+	var __create = Object.create;
+	var __defProp = Object.defineProperty;
+	var __getOwnPropDesc = Object.getOwnPropertyDescriptor;
+	var __getOwnPropNames = Object.getOwnPropertyNames;
+	var __getProtoOf = Object.getPrototypeOf;
+	var __hasOwnProp = Object.prototype.hasOwnProperty;
+	var __commonJSMin = (cb, mod) => () => (mod || (cb((mod = { exports: {} }).exports, mod, mod.exports), cb = null), mod.exports);
+	var __copyProps = (to, from, except, desc) => {
+		if (from && typeof from === "object" || typeof from === "function") {
+			for (let key of __getOwnPropNames(from)) {
+				if (!__hasOwnProp.call(to, key) && key !== except) {
+					desc = __getOwnPropDesc(from, key);
+					__defProp(to, key, {
+						get: desc && desc.get && !desc.configurable ? desc.get : () => from[key],
+						enumerable: !desc || desc.enumerable
+					});
+				}
+			}
+		}
+		return to;
+	};
+	var __toESM = (mod, isNodeMode, target) => (target = mod != null ? __create(__getProtoOf(mod)) : {}, __copyProps(isNodeMode || !mod || !mod.__esModule || !__hasOwnProp.call(mod, "default") ? __defProp(target, "default", {
+		value: mod,
+		enumerable: true
+	}) : target, mod));
+
+// \0wp-global:wp.apiFetch
+	var require__wp_global_wp$2 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.apiFetch;
+	}));
+
+// \0wp-global:wp.data
+	var require__wp_global_wp$1 = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.data;
+	}));
+
+// \0wp-global:wp.deprecated
+	var require__wp_global_wp = /* @__PURE__ */ __commonJSMin(((exports, module) => {
+		module.exports = window.wp.deprecated;
+	}));
+
+// packages/data-controls/build-module/index.mjs
+	var import__wp_global_wp = /* @__PURE__ */ __toESM(require__wp_global_wp$2(), 1);
+	var import__wp_global_wp$1 = require__wp_global_wp$1();
+	var import__wp_global_wp$2 = /* @__PURE__ */ __toESM(require__wp_global_wp(), 1);
+	/**
+	* Dispatches a control action for triggering an api fetch call.
+	*
+	* @param {Object} request Arguments for the fetch request.
+	*
+	* @example
+	* ```js
+	* import { apiFetch } from '@wordpress/data-controls';
+	*
+	* // Action generator using apiFetch
+	* export function* myAction() {
+	* 	const path = '/v2/my-api/items';
+	* 	const items = yield apiFetch( { path } );
+	* 	// do something with the items.
+	* }
+	* ```
+	*
+	* @return {Object} The control descriptor.
+	*/
+	function apiFetch(request) {
+		return {
+			type: "API_FETCH",
+			request
+		};
+	}
+	/**
+	* Control for resolving a selector in a registered data store.
+	* Alias for the `resolveSelect` built-in control in the `@wordpress/data` package.
+	*
+	* @param storeNameOrDescriptor The store object or identifier.
+	* @param selectorName          The selector name.
+	* @param args                  Arguments passed without change to the `@wordpress/data` control.
+	*/
+	function select(storeNameOrDescriptor, selectorName, ...args) {
+		(0, import__wp_global_wp$2.default)("`select` control in `@wordpress/data-controls`", {
+			since: "5.7",
+			alternative: "built-in `resolveSelect` control in `@wordpress/data`"
+		});
+		return import__wp_global_wp$1.controls.resolveSelect(storeNameOrDescriptor, selectorName, ...args);
+	}
+	/**
+	* Control for calling a selector in a registered data store.
+	* Alias for the `select` built-in control in the `@wordpress/data` package.
+	*
+	* @param storeNameOrDescriptor The store object or identifier.
+	* @param selectorName          The selector name.
+	* @param args                  Arguments passed without change to the `@wordpress/data` control.
+	*/
+	function syncSelect(storeNameOrDescriptor, selectorName, ...args) {
+		(0, import__wp_global_wp$2.default)("`syncSelect` control in `@wordpress/data-controls`", {
+			since: "5.7",
+			alternative: "built-in `select` control in `@wordpress/data`"
+		});
+		return import__wp_global_wp$1.controls.select(storeNameOrDescriptor, selectorName, ...args);
+	}
+	/**
+	* Control for dispatching an action in a registered data store.
+	* Alias for the `dispatch` control in the `@wordpress/data` package.
+	*
+	* @param storeNameOrDescriptor The store object or identifier.
+	* @param actionName            The action name.
+	* @param args                  Arguments passed without change to the `@wordpress/data` control.
+	*/
+	function dispatch(storeNameOrDescriptor, actionName, ...args) {
+		(0, import__wp_global_wp$2.default)("`dispatch` control in `@wordpress/data-controls`", {
+			since: "5.7",
+			alternative: "built-in `dispatch` control in `@wordpress/data`"
+		});
+		return import__wp_global_wp$1.controls.dispatch(storeNameOrDescriptor, actionName, ...args);
+	}
+	/**
+	* Dispatches a control action for awaiting on a promise to be resolved.
+	*
+	* @param {Object} promise Promise to wait for.
+	*
+	* @example
+	* ```js
+	* import { __unstableAwaitPromise } from '@wordpress/data-controls';
+	*
+	* // Action generator using apiFetch
+	* export function* myAction() {
+	* 	const promise = getItemsAsync();
+	* 	const items = yield __unstableAwaitPromise( promise );
+	* 	// do something with the items.
+	* }
+	* ```
+	*
+	* @return {Object} The control descriptor.
+	*/
+	const __unstableAwaitPromise = function(promise) {
+		return {
+			type: "AWAIT_PROMISE",
+			promise
+		};
+	};
+	/**
+	* The default export is what you use to register the controls with your custom
+	* store.
+	*
+	* @example
+	* ```js
+	* import { controls } from '@wordpress/data-controls';
+	* import { registerStore } from '@wordpress/data';
+	* import reducer from './reducer';
+	* import * as selectors from './selectors';
+	* import * as actions from './actions';
+	* import * as resolvers from './resolvers';
+	*
+	* registerStore( 'my-custom-store', {
+	* reducer,
+	* controls,
+	* actions,
+	* selectors,
+	* resolvers,
+	* } );
+	* ```
+	* @return {Object} An object for registering the default controls with the
+	* store.
+	*/
+	const controls = {
+		AWAIT_PROMISE({ promise }) {
+			return promise;
+		},
+		API_FETCH({ request }) {
+			return (0, import__wp_global_wp.default)(request);
+		}
+	};
+
+exports.__unstableAwaitPromise = __unstableAwaitPromise;
+exports.apiFetch = apiFetch;
+exports.controls = controls;
+exports.dispatch = dispatch;
+exports.select = select;
+exports.syncSelect = syncSelect;
+Object.defineProperty(exports, '__esModule', { value: true });
+(window.wp ||= {}).dataControls = exports;
+return exports;
+})({});
+//# sourceMappingURL=index.js.map
